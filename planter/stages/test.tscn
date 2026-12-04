@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3 uid="uid://cea7lfh826btt"]
+
+[ext_resource type="PackedScene" uid="uid://cfg55n2pek0g8" path="res://player/player.tscn" id="1_8j3av"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ti1c1"]
+size = Vector2(5651, 115)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6a0jw"]
+size = Vector2(5848, 108)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ti1c1"]
+radius = 156.0
+height = 824.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u1sro"]
+radius = 203.0
+height = 854.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1sro"]
+size = Vector2(155, 3265)
+
+[node name="test" type="Node2D"]
+
+[node name="Area2D" type="Area2D" parent="." groups=["grab"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(633.5, 590.5)
+shape = SubResource("RectangleShape2D_ti1c1")
+debug_color = Color(0.81161654, 0.002124684, 0.98470014, 0.41960785)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["terrain"]]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(646, 594)
+shape = SubResource("RectangleShape2D_6a0jw")
+
+[node name="player" parent="." instance=ExtResource("1_8j3av")]
+position = Vector2(577, 373)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(2692, 302)
+shape = SubResource("CapsuleShape2D_ti1c1")
+
+[node name="Area2D" type="Area2D" parent="StaticBody2D2" groups=["grab"]]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2/Area2D"]
+position = Vector2(2692, 302)
+shape = SubResource("CapsuleShape2D_u1sro")
+debug_color = Color(0.90568954, 0.0001347661, 0.7474985, 0.41960785)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." groups=["terrain"]]
+position = Vector2(-4388, 0)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(7927.5, -1026.5)
+scale = Vector2(-0.36328083, 3.9893305)
+shape = SubResource("RectangleShape2D_u1sro")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." groups=["terrain"]]
+position = Vector2(-10180, 0)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+position = Vector2(7927.5, -1026.5)
+scale = Vector2(1.0027444, 3.9893305)
+shape = SubResource("RectangleShape2D_u1sro")
