@@ -23,25 +23,27 @@ shape = SubResource("CircleShape2D_kqu6x")
 zoom = Vector2(0.5, 0.5)
 
 [node name="rightleg" type="RigidBody2D" parent="."]
+position = Vector2(20, 0)
 script = ExtResource("1_oul6g")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="rightleg"]
-position = Vector2(20, 0)
 shape = SubResource("CircleShape2D_rkbax")
 
 [node name="rightpin" type="PinJoint2D" parent="."]
+position = Vector2(20, 0)
 node_a = NodePath("..")
 node_b = NodePath("../rightleg")
 
 [node name="leftleg" type="RigidBody2D" parent="."]
+position = Vector2(-20, 0)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("2_rkbax")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="leftleg"]
-position = Vector2(-20, 0)
 shape = SubResource("CircleShape2D_g1dw6")
 
 [node name="leftpin" type="PinJoint2D" parent="."]
+position = Vector2(-20, 0)
 node_a = NodePath("..")
 node_b = NodePath("../leftleg")
